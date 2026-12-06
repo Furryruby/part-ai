@@ -16,7 +16,6 @@
 import { readFeishuEnv, FEISHU_ENV } from "../bot/lib/feishu-env.js";
 import {
   loadControlTask,
-  maybeReplyTaskAck,
   updateControlTask,
 } from "../bot/lib/task-control.js";
 
@@ -74,8 +73,12 @@ Options:
   --user-text <text>   Optional override when table row missing (P0)
   --chat-id <id>       Optional Feishu chat id for ack reply
   --message-id <id>    Optional message id to reply to
-  --dry-run            Skip Feishu reply / status side effects
+  --dry-run            Skip status side effects (never sends chat ack)
   -h, --help           Show help
+
+Notes:
+  Does not send Feishu "ack: received task" chat placeholders.
+  Business/error chat replies are for the Automation agent after domain work.
 
 Env (names only; set in Cursor Automation Secrets):
   ${FEISHU_ENV.appId}, ${FEISHU_ENV.appSecret}
@@ -134,12 +137,17 @@ export async function runTask(input: {
     }
   }
 
-  // TODO(P1): if userText / bitable_url present, call read_bitable patterns
-  // and write structured results via write_bitable. Keep business rules thin.
+  // Do NOT send Feishu chat "ack: received task…" placeholders.
+  // Chat replies belong to the Automation agent after business work
+  // (result summary, conflict list, or error) — see docs/automation-prompt.md.
+  // TODO(P1+): when run_task itself finishes domain work, it may call a
+  // business reply helper; still never send bare ack.
   const summary =
-    userText && userText.trim()
-      ? `ack: received task ${taskId} (${userText.trim().slice(0, 80)})`
-      : `ack: received task ${taskId}`;
+    missing.length > 0
+      ? `error: missing secrets (names): ${missing.join(", ")}`
+      : userText && userText.trim()
+        ? `running: task ${taskId}; defer chat reply to automation business result`
+        : `running: task ${taskId}; defer chat reply to automation business result`;
 
   if (!input.dryRun) {
     const updated = await updateControlTask(taskId, {
@@ -149,16 +157,14 @@ export async function runTask(input: {
     steps.push(
       updated.ok ? "status_update_stub_ok" : `status_update_failed:${updated.error}`,
     );
-
-    if (!missing.length && (chatId || messageId)) {
-      const reply = await maybeReplyTaskAck({
-        chatId,
-        messageId,
-        text: `feishu-part-bot: ${summary}`,
-      });
-      steps.push(reply.ok ? `reply_ok:${reply.detail}` : `reply_skip:${reply.detail}`);
-    } else {
-      steps.push("reply_skipped");
+    // Intentionally no Feishu chat send here (no ack).
+    steps.push(
+      missing.length
+        ? "chat_reply_deferred_error_to_automation"
+        : "chat_reply_deferred_to_automation",
+    );
+    if (chatId || messageId) {
+      steps.push("chat_ids_present_but_ack_suppressed");
     }
   } else {
     steps.push("dry_run");

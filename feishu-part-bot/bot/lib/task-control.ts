@@ -201,12 +201,25 @@ export async function updateControlTask(
   return { ok: true, stub: true };
 }
 
-/** Optional short Feishu reply when chat/message ids are known. */
-export async function maybeReplyTaskAck(args: {
+/**
+ * Optional short Feishu chat reply when chat/message ids are known.
+ *
+ * Use ONLY for business results or errors (冲突列表、草稿链接、失败原因).
+ * NEVER send placeholder ack text such as "ack: received task…".
+ * `run_task` must not call this for intake acknowledgement.
+ */
+export async function maybeReplyTaskResult(args: {
   chatId?: string;
   messageId?: string;
   text: string;
 }): Promise<{ ok: boolean; detail: string }> {
+  const trimmed = args.text.trim();
+  if (!trimmed) {
+    return { ok: false, detail: "empty_reply_text" };
+  }
+  if (/^feishu-part-bot:\s*ack:/i.test(trimmed) || /^ack:\s*received task/i.test(trimmed)) {
+    return { ok: false, detail: "ack_placeholder_forbidden" };
+  }
   if (!args.chatId && !args.messageId) {
     return { ok: false, detail: "no_chat_or_message_id" };
   }
@@ -215,11 +228,20 @@ export async function maybeReplyTaskAck(args: {
   }
   const result = await replyTextMessage({
     chatId: args.chatId,
-    text: args.text,
+    text: trimmed,
     replyToMessageId: args.messageId,
   });
   if (!result.ok) {
     return { ok: false, detail: result.error };
   }
   return { ok: true, detail: result.data.message_id ?? "sent" };
+}
+
+/** @deprecated Use maybeReplyTaskResult — ack placeholders are forbidden. */
+export async function maybeReplyTaskAck(args: {
+  chatId?: string;
+  messageId?: string;
+  text: string;
+}): Promise<{ ok: boolean; detail: string }> {
+  return maybeReplyTaskResult(args);
 }
