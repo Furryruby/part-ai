@@ -1,4 +1,4 @@
-/** Env names for Feishu + Deployed Agent. Values stay in deploy secrets. */
+/** Env names for Feishu. Values stay in Automation / deploy Secrets UI only. */
 
 export const FEISHU_ENV = {
   appId: "FEISHU_APP_ID",
@@ -34,5 +34,5 @@ function emptyToUndefined(value: string | undefined): string | undefined {
 }
 
 export function missingCredentialMessage(missing: string[]): string {
-  return `Missing Feishu credentials: ${missing.join(", ")}. Set them on the Deployed Agent; do not put secrets in chat.`;
+  return `Missing Feishu credentials: ${missing.join(", ")}. Set them in Cursor Automation Secrets (or Deployed Agent Secrets); do not put secrets in chat.`;
 }

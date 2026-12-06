@@ -5,7 +5,8 @@
   "description": "agent project: feishu-part-bot",
   "scripts": {
     "check": "tsc --noEmit",
-    "dev": "agent-sdk dev"
+    "dev": "agent-sdk dev",
+    "run-task": "npx --yes tsx scripts/run_task.ts"
   },
   "dependencies": {
     "@grok/agent-sdk": "^0.7.6",
