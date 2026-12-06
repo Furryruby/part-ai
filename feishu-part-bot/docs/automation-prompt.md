@@ -17,6 +17,22 @@
 表结构：`feishu-part-bot/docs/schedule-tables.md`  
 Skills：`feishu-part-bot/skills/`（`course_scheduling.md`、`bitable_operations.md`、`conflict_check.md`）
 
+## 表 ID 映射（课程管理总表 Base）
+
+Base：`QXECbQlyNa4gwlsdO7scmAsFnoh`  
+权威清单：Project `docs/bitable-table-ids.md`；仓库副本见 `docs/schedule-tables.md`「已建 Base 与 table id」。
+
+| 名称 | table id |
+| --- | --- |
+| 教师课表 | `tblGJGIzqDwrseMP` |
+| 学生课表 | `tblQBHDlJMv0r90b` |
+| 月度统计 | `tbldyMLhjzCtODFA` |
+| 冲突报告 | `tblfr0RQG1exIqeJ` |
+| 教务总表 | `tblktf3bnMqUONWc`（待从 wiki 导入，勿声称已完成） |
+| 内部总表 | `tblfrKkdHJBMJLET`（待从 wiki 导入） |
+| 总课表 | `tblRm7JcKRpJN9c2`（待从 wiki 导入） |
+| 使用说明 | `ldxqRKRHYO1GwurO`（id 待核对） |
+
 ---
 
 ## 可粘贴正文（整段复制下面代码块内文字）
@@ -43,10 +59,24 @@ Skills：`feishu-part-bot/skills/`（`course_scheduling.md`、`bitable_operation
 - 群聊：仅业务结果或错误（已知 chat_id / message_id）。
 - 输入优先 bitable 链接（含 ?table=）。xlsx/csv 仅兜底，解析后写回 bitable。
 
+# 表 ID 映射（课程管理总表）
+Base app_token：QXECbQlyNa4gwlsdO7scmAsFnoh
+- 教师课表 tblGJGIzqDwrseMP
+- 学生课表 tblQBHDlJMv0r90b
+- 月度统计 tbldyMLhjzCtODFA
+- 冲突报告 tblfr0RQG1exIqeJ
+- 教务总表 tblktf3bnMqUONWc（表壳已建；wiki/Sheets 导入未完成，勿声称已导入）
+- 内部总表 tblfrKkdHJBMJLET（同上，待导入）
+- 总课表 tblRm7JcKRpJN9c2（同上，待导入）
+- 使用说明 ldxqRKRHYO1GwurO（id 待核对）
+链接：https://jxreqy1dhmr.feishu.cn/base/QXECbQlyNa4gwlsdO7scmAsFnoh?table=<table_id>
+缺表或 id 未核实时回复 TODO，勿编造。
+
 不能当作已具备（问「能否新建/修改云文档」时如实说）：
 - 云文档 Docs：无 API/tool → 不要假装已建/改云文档。
 - 电子表格 Sheets：无封装 → 不要当 bitable 用。
 - Wiki 正文 / Drive 通用 CRUD：无封装。
+- Wiki→Bitable 数据导入：教务/内部/总课表仍待导入，勿假装已完成。
 - bitable 按 record_id 原地更新：可能仍 TODO；默认追加到草稿表，勿假装已覆盖正式行。
 
 课表交付不要改用 Docs；用多数据表。必须 Docs/Sheets 时只报缺口 + TODO。
@@ -118,4 +148,4 @@ feishu-part-bot/skills/*.md、docs/schedule-tables.md
 | 「智能体指令」换成什么？ | 上方「可粘贴正文」；路径 `feishu-part-bot/docs/automation-prompt.md`。 |
 | 群里为何不要 ack？ | 用户不要占位回执；`run_task` 已抑制；指令禁止补发；只回业务结果或错误。 |
 | 能否新建/修改云文档？ | **当前不能**。课表用 Bitable 多数据表（教师/学生/按月）。 |
-| 表怎么建？ | `docs/schedule-tables.md`；员工短说见 Project `docs/part-schedule-ops-brief.md`。 |
+| 表怎么建？ | `docs/schedule-tables.md`；table id 见上文「表 ID 映射」与 Project `docs/bitable-table-ids.md`；员工短说见 `docs/part-schedule-ops-brief.md`。 |

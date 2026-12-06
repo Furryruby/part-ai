@@ -3,19 +3,41 @@
 交付面用**多维表格多个数据表**（教师课表、学生课表、按月），不用云文档 Docs / Sheets。  
 列名未齐时用占位 + `TODO`；**禁止**把真实学生名单提交进仓库。
 
+## 已建 Base 与 table id（用户提供）
+
+**Base（课程管理总表）**：`QXECbQlyNa4gwlsdO7scmAsFnoh`  
+控制台：`https://jxreqy1dhmr.feishu.cn/base/QXECbQlyNa4gwlsdO7scmAsFnoh`  
+Project 权威副本：`docs/bitable-table-ids.md`（与下表同步）。
+
+| 数据表 | table id | 状态 / 备注 |
+| --- | --- | --- |
+| 教师课表 | `tblGJGIzqDwrseMP` | 已建 |
+| 学生课表 | `tblQBHDlJMv0r90b` | 已建 |
+| 月度统计 | `tbldyMLhjzCtODFA` | 已建 |
+| 冲突报告 | `tblfr0RQG1exIqeJ` | 已建 |
+| 教务总表 | `tblktf3bnMqUONWc` | **待导入**；源 wiki `K0ohwk3o9iP1cVkzJF4coKN7n6d` sheet `2aXbXz` |
+| 内部总表 | `tblfrKkdHJBMJLET` | **待导入**；源 wiki `L08rw1fJdixjOykPrCKcDv48nvd` sheet `0jyYxD` |
+| 总课表 | `tblRm7JcKRpJN9c2` | **待导入**；源 wiki `KQzTwBeRuiZaeVkEPutcguYhnQc` sheet `my3aR1` |
+| 使用说明 | `ldxqRKRHYO1GwurO` | 用户新建页；**id 待核对**（可能非标准 `tbl…`） |
+
+链接写法：`https://jxreqy1dhmr.feishu.cn/base/QXECbQlyNa4gwlsdO7scmAsFnoh?table=<table_id>`。  
+**勿声称**教务/内部/总课表已从 wiki/Sheets 导入完成；表壳已建、数据导入仍待人工或后续任务。
+
 ## 推荐拓扑（优先）
 
 **同一 Base 下多张数据表**（员工侧最简单：一个链接进门）：
 
 ```text
-Base「帕特课表」（示例名）
-├── 总课表              ← 唯一事实源（正式）
-├── 总课表_草稿         ← Automation 默认写入
-├── 教师课表            ← 分发结果（可再按视图筛老师）
-├── 学生课表            ← 分发结果
-├── 月度统计            ← 按月聚合上课数
-├── 冲突报告            ← 可选；也可只在群聊列冲突
-└── （控制中心可同 Base 或独立 Base）Tasks
+Base「课程管理总表」QXECbQlyNa4gwlsdO7scmAsFnoh
+├── 总课表              ← tblRm7JcKRpJN9c2（正式；数据待导入）
+├── 教务总表            ← tblktf3bnMqUONWc（数据待导入）
+├── 内部总表            ← tblfrKkdHJBMJLET（数据待导入）
+├── 教师课表            ← tblGJGIzqDwrseMP
+├── 学生课表            ← tblQBHDlJMv0r90b
+├── 月度统计            ← tbldyMLhjzCtODFA
+├── 冲突报告            ← tblfr0RQG1exIqeJ
+├── 使用说明            ← ldxqRKRHYO1GwurO（id 待核对）
+└── （可选）总课表_草稿 / Tasks —— 若未建则回复 TODO，勿改 Docs
 ```
 
 按月：**不要**每月新建一整套 Base。在行上留 `month`（如 `2026-03`），用视图「本月教师课表」筛选。若单表过大再拆「教师课表_2026Q1」等，属优化而非默认。
